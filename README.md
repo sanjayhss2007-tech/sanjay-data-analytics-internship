@@ -58,3 +58,34 @@ The most common churn reasons were "Attitude of support person" (192 customers) 
 
 ## Author
 Sanjay (GitHub: sanjayhss2007-tech)
+
+
+---
+
+# Task 2: SQL & Data Extraction
+
+## Objective
+Use SQL to extract, transform and summarise the cleaned Telco churn data, and connect Python to the database.
+
+## What I Did
+- Loaded the cleaned CSV (7,043 rows) into a SQLite database table called `customer_churn`.
+- Wrote SQL queries: SELECT, WHERE, ORDER BY, LIMIT, JOINs, GROUP BY, HAVING, aggregate functions, subqueries and CTEs.
+- Used window functions: ROW_NUMBER, RANK, LAG and LEAD.
+- Wrote business queries: top 10 customers by revenue, retention rate by payment method, and cumulative sum and moving average by tenure.
+- Created a view (`churn_summary`) and an index (`idx_customer_id`), and checked the index with EXPLAIN QUERY PLAN.
+- Connected Python to SQLite using SQLAlchemy and ran queries with `pandas.read_sql()`, including a parameterized query.
+- Built a reusable Python module, `db_utils.py`, with `get_engine()`, `run_query()` and `run_command()`.
+
+## Sample Result (from my notebook)
+| Contract | Customers | Avg Monthly Charges | Churned |
+|---|---|---|---|
+| Month-to-month | 3875 | 66.40 | 1655 |
+| One year | 1473 | 65.05 | 166 |
+| Two year | 1695 | 60.77 | 48 |
+
+## Task 2 Files
+- `Task2_SQL/Task2_Queries.sql` : all SQL queries
+- `Task2_SQL/db_utils.py` : reusable database connection module
+- `notebooks/Task2_SQL_Python_Integration.ipynb` : SQL + Python integration notebook
+
+The database file is not uploaded. It is rebuilt from `data/processed/Telco_Customer_Churn_Cleaned.csv`.
